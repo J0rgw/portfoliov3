@@ -210,8 +210,27 @@ images); only 639 × 900 and below differ. `typecheck`, `check:architecture`, `t
 **Open.** The greeting ends with a comma and the rest starts in lower case, as in his sentence; a
 full stop and a capital would read more naturally as two blocks, but they are his words and were
 not changed. At 320 and 360 px a few lines of the long part stay short because of `.about__pair`
-(the tamed inline photos, 1.2 em aligned to the baseline with `line-height: 1.28`, clear them at
-393 and 430; not applied, awaiting his decision).
+(see the amendment below for the photos in the line).
+
+### Amendment, 2026-12-15: the things in the sentence, tamed on phones
+
+At his request, below 640 px a thing in the line is 1.2 em tall (it was 1.5 em), sits on the
+baseline (`vertical-align: -0.28em`, side margins `0.16em 0.05em`) and the lines are 1.28 em
+(`.about__statement`). A thing 1.5 em tall on a 1.2 em line made every line that held one about
+10 px taller (9.6 to 13.5 px of spread between lines at every width), so the spacing jumped from
+line to line; now every line is the same height. Picked up, a thing grows to the size it always did
+(`--peek-scale: 4` instead of 3.2: 1.2 x 4 = 1.5 x 3.2), so the larger files and their tag are
+unchanged; the rest-size `sizes` hint gained a phone clause (`REST_PHONE`, 40 px). Tablets,
+landscape screens and desktop keep the 1.5 em things and the 1.2 line (they have the same line
+spacing flaw; not changed, awaiting his decision).
+
+Measured in the options render of 2026-11-26 (the same rules laid over the real page at 320, 360, 393
+and 430 wide, all three takes of his photo): line spacing 0 px of spread (was about 10); chapter
+height 841, 817, 802 and 812 px (was 861, 881, 861 and 831); lines of the long part under 65 % full
+3, 2, 0 and 0 (was 3, 3, 2 and 0); no overlaps. Not re-measured after applying: on 2026-12-15 the
+change was checked by `typecheck`, `check:architecture`, `test:config`, `build` (12 pages, SEO
+checks) and by the built stylesheet, where every new value sits inside `@media (max-width: 639px)`
+and the base `.thing` is still 1.5 em with a 3.2 grow.
 
 ## Questions (plan §4)
 

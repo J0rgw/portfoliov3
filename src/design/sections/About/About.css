@@ -405,10 +405,29 @@
    left against the screen's edge, a third of its height tall; the greeting is a block that sits
    beside the float and is as tall as it is, its words centred on him, one to a line. Tablets,
    landscape screens and desktop keep the layouts above: there the greeting is just the
-   sentence's first words, inline. */
+   sentence's first words, inline.
+
+   The things in the sentence are tamed too (2026-12-15): a thing 1.5 em tall on a 1.2 em line
+   made every line that held one about 10 px taller, so the spacing jumped from line to line.
+   Here they are 1.2 em, sit on the baseline, and the lines are 1.28 em: nothing changes the
+   rhythm. Picked up, they still grow to the size they always did (--peek-scale). */
 @media (max-width: 639px) {
   .about__body {
     --jorge-h: min(30svh, 15rem);
+  }
+
+  .about__statement {
+    line-height: 1.28;
+  }
+
+  .thing {
+    --thing-h: 1.2em;
+    /* 1.2 em x 4 is the 1.5 em x 3.2 it was: the same size once picked up, so the files stay
+       right (PEEK_NARROW in About.tsx). */
+    --peek-scale: 4;
+    margin-inline: 0.16em 0.05em;
+    /* Its box ends 0.28 em under the baseline, inside the line's own room: the line does not grow. */
+    vertical-align: -0.28em;
   }
 
   .about__jorge {

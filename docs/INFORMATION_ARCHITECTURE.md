@@ -290,7 +290,9 @@ the page's h1, with Proceso after it
   (under 640 px) the sentence is cut after its greeting: "¡Hola! Soy Jorge," is a headline beside
   his photo (flush against the screen's edge, a third of its height) and the rest runs at full
   width underneath, so nothing wraps round him there (`config/about.ts` `greeting` + `statement`;
-  one element, the greeting inline everywhere else). No card, paper or rule. Removed by
+  one element, the greeting inline everywhere else); there the things in the line are 1.2 em
+  tall on the baseline and the lines 1.28 em, so no line grows (1.5 em and 1.2 elsewhere). No card,
+  paper or rule. Removed by
   ADR-004: the pass's portrait and the paragraph (quoted in the ADR). Removed by ADR-001: the
   backstage pass, the second and third paragraphs, the three principles and the milestones'
   detail lines.

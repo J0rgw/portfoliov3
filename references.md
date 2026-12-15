@@ -146,6 +146,9 @@ headline while the rest runs at full width underneath (The Romans' type with an 
 plain sentence; ADR-004 addendum). He chose it from rendered options measured at 320, 360, 393 and
 430 px over all three takes of his photo; tablets and desktop are unchanged (identical to the
 previous build at nine sizes in both themes).
+On 2026-12-15, at his request, the things in that sentence were tamed on phones the same way (1.2 em
+on the baseline, lines at 1.28 em; ADR-004 amendment): even line spacing and fewer short lines at
+393 and 430 px; tablets and desktop are unchanged.
 The same day, at his request, a case study's "Volver a proyectos" took A24's pen loop (#2) like
 every other link, its ← kept ([ADR-002](docs/adr/ADR-002-links-without-arrows.md), amendment).
 

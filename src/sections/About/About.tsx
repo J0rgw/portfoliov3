@@ -11,9 +11,11 @@ import type { AboutThing, CutoutId } from '../../config/types';
 import '../../design/sections/About/About.css';
 
 /** How tall a thing stands in the line and picked up, in px, on wide and on narrow
- *  screens: picks its file. Until the sentence is played with, the line's size. */
+ *  screens: picks its file. Until the sentence is played with, the line's size. On phones
+ *  (About.css) a thing in the line is 1.2 em, not 1.5, and grows to the same size picked up. */
 const REST_WIDE = 90;
 const REST_NARROW = 50;
+const REST_PHONE = 40;
 const PEEK_WIDE = 270;
 const PEEK_NARROW = 160;
 
@@ -21,9 +23,12 @@ const PEEK_NARROW = 160;
 const PUNCT = /^[,.;:]/;
 
 const ratio = (id: CutoutId) => cutouts[id].width / cutouts[id].height;
-const sizesAt = (wide: number, narrow: number) => (id: CutoutId, share = 1) =>
-  `(min-width: 1024px) ${Math.round(wide * ratio(id) * share)}px, ${Math.round(narrow * ratio(id) * share)}px`;
-const restSizes = sizesAt(REST_WIDE, REST_NARROW);
+const sizesAt = (wide: number, narrow: number, phone = narrow) => (id: CutoutId, share = 1) => {
+  const at = (height: number) => `${Math.round(height * ratio(id) * share)}px`;
+  const rest = `(min-width: 1024px) ${at(wide)}, ${at(narrow)}`;
+  return phone === narrow ? rest : `(max-width: 639px) ${at(phone)}, ${rest}`;
+};
+const restSizes = sizesAt(REST_WIDE, REST_NARROW, REST_PHONE);
 const peekSizes = sizesAt(PEEK_WIDE, PEEK_NARROW);
 
 /** Jorge stands as tall as the frame allows (About.css): his width follows. On phones he is
