@@ -4,7 +4,7 @@ export const hero = {
     /** Where the cover breaks it: two lines, the second surname alone. Joined with a
      *  space they must equal `name` (scripts/test-config.ts). */
     nameLines: ['Jorge Arcas', 'Verdejo'],
-    role: 'Freelance Software Developer',
+    role: 'Freelance Software Engineer',
     /** Also the statement on the home social card. */
     statement: 'Software con carácter.',
   };
